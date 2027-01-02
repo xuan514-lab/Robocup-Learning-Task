@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(my_py_pkg)
+project(topic_cpp_pkg)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
@@ -11,8 +11,18 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
 
-install(PROGRAMS
- scripts/my_py_node.py
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+
+add_executable(publisher_cpp_node src/publisher_cpp_node.cpp)
+ament_target_dependencies(publisher_cpp_node "rclcpp" "std_msgs")
+
+add_executable(subscriber_cpp_node src/subscriber_cpp_node.cpp)
+ament_target_dependencies(subscriber_cpp_node "rclcpp" "std_msgs")
+
+install (TARGETS
+ publisher_cpp_node
+ subscriber_cpp_node
  DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)

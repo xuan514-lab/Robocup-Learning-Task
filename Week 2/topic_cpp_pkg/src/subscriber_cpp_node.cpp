@@ -12,7 +12,7 @@ int main(int argc, char * argv[])
 {
     rclcpp::init(argc, argv);
 
-    node = std::make_shared<rclcpp::Node>("subscriber_node");
+    node = std::make_shared<rclcpp::Node>("subscriber_cpp_node");
     
     auto subscriber = node->create_subscription<std_msgs::msg::String>("/my_topic",
      10,
